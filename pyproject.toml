@@ -1,0 +1,48 @@
+[project]
+name = "prompt-image"
+version = "0.1.0"
+description = "Turn a rough idea into a polished AI image with an interactive prompt grilling"
+authors = [{ name = "Gonzalo Ayuso", email = "gonzalo123@gmail.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.35,<2.0",
+    "click>=8.1,<9.0",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "rich>=14.0,<15.0",
+]
+
+[project.scripts]
+prompt-image = "src.cli:cli"
+
+[tool.poetry]
+packages = [{ include = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3,<9.0"
+pytest-cov = ">=6.0,<7.0"
+ruff = ">=0.9,<1.0"
+mypy = ">=1.14,<2.0"
+
+[tool.pytest.ini_options]
+addopts = "--cov=src --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

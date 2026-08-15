@@ -1,0 +1,1 @@
+"""Prompt Image application package."""
