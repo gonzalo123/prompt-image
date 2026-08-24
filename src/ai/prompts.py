@@ -33,7 +33,9 @@ def build_grilling_request(rough_prompt: str) -> str:
 def build_optimization_request(
     rough_prompt: str, answers: Mapping[str, str], aspect_ratio: str
 ) -> str:
-    answer_lines = "\n".join(f"- {question_id}: {answer}" for question_id, answer in answers.items())
+    answer_lines = "\n".join(
+        f"- {question_id}: {answer}" for question_id, answer in answers.items()
+    )
     return (
         f"Rough image idea:\n{rough_prompt}\n\n"
         f"Answers from the creative review:\n{answer_lines or '- No additional answers'}\n\n"
