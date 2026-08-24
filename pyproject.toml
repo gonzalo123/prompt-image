@@ -2,9 +2,9 @@
 name = "prompt-image"
 version = "0.1.0"
 description = "Turn a rough idea into a polished AI image with an interactive prompt grilling"
-authors = [{ name = "Gonzalo Ayuso", email = "gonzalo123@gmail.com" }]
+authors = [{ name = "Gonzalo Ayuso" }]
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.13"
 dependencies = [
     "boto3>=1.35,<2.0",

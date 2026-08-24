@@ -24,7 +24,7 @@ class FakeRuntime:
                 "message": {
                     "content": [
                         {
-                            "text": '{"prompt":"A polished image", "summary":"Una imagen"}'
+                            "text": '{"prompt":"A polished image", "summary":"An image"}'
                         }
                     ]
                 }

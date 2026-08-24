@@ -9,9 +9,12 @@ from src.ai.json_response import parse_json_object
 from src.ai.prompts import (
     GRILLING_SYSTEM_PROMPT,
     OPTIMIZER_SYSTEM_PROMPT,
+    PROJECT_IMAGE_SYSTEM_PROMPT,
     build_grilling_request,
     build_optimization_request,
+    build_project_image_request,
 )
+from src.domain.project import ProjectSnapshot
 from src.domain.prompt import GrillingQuestion, OptimizedPrompt
 from src.settings import Settings
 
@@ -48,6 +51,17 @@ class BedrockClient:
             system_prompt=OPTIMIZER_SYSTEM_PROMPT,
             request=build_optimization_request(rough_prompt, answers, aspect_ratio),
             max_tokens=2_000,
+        )
+        return OptimizedPrompt.model_validate(parse_json_object(response))
+
+    def project_to_prompt(
+        self, project: ProjectSnapshot, focus: str | None, aspect_ratio: str
+    ) -> OptimizedPrompt:
+        response = self._converse(
+            model_id=self._settings.bedrock_text_model_id,
+            system_prompt=PROJECT_IMAGE_SYSTEM_PROMPT,
+            request=build_project_image_request(project, focus, aspect_ratio),
+            max_tokens=2_500,
         )
         return OptimizedPrompt.model_validate(parse_json_object(response))
 

@@ -56,7 +56,7 @@ def generate_command(
 ) -> None:
     """Turn ROUGH_PROMPT into an AI-generated image."""
     show_welcome()
-    rough_prompt = rough_prompt or click.prompt("Describe la imagen que quieres crear")
+    rough_prompt = rough_prompt or click.prompt("Describe the image you want to create")
     settings = resolve_settings(
         profile=profile,
         region=region,
@@ -67,10 +67,10 @@ def generate_command(
 
     answers: dict[str, str] = {}
     if skip_grilling:
-        console.print("[yellow]Grilling omitido.[/yellow]")
+        console.print("[yellow]Grilling skipped.[/yellow]")
     else:
         try:
-            with console.status("[cyan]Preparando las preguntas...[/cyan]"):
+            with console.status("[cyan]Preparing the questions...[/cyan]"):
                 questions = client.create_grilling_questions(rough_prompt)
         except (ClientError, ValueError) as error:
             raise bedrock_exception(error) from error
@@ -79,22 +79,22 @@ def generate_command(
 
     service = ImageGenerationService(client)
     try:
-        with console.status("[cyan]Traduciendo y optimizando el prompt...[/cyan]"):
+        with console.status("[cyan]Translating and optimizing the prompt...[/cyan]"):
             optimized = service.optimize(rough_prompt, answers, aspect_ratio, not skip_grilling)
     except (ClientError, ValueError) as error:
         raise bedrock_exception(error) from error
     show_optimized_prompt(optimized)
 
     if dry_run:
-        console.print("[green]✓[/green] Dry run completado; no se ha llamado al modelo de imágenes.")
+        console.print("[green]✓[/green] Dry run complete; the image model was not called.")
         return
-    if not yes and not click.confirm("¿Generar esta imagen?", default=True):
-        console.print("[yellow]Cancelado.[/yellow]")
+    if not yes and not click.confirm("Generate this image?", default=True):
+        console.print("[yellow]Cancelled.[/yellow]")
         return
 
     output_path = output or settings.image_output_dir / f"image.{output_format}"
     try:
-        with console.status("[cyan]Generando imagen con Bedrock...[/cyan]"):
+        with console.status("[cyan]Generating the image with Bedrock...[/cyan]"):
             generated = service.generate(optimized, output_path, aspect_ratio, output_format)
     except (ClientError, ValueError) as error:
         raise bedrock_exception(error) from error

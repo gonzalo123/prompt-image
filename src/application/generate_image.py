@@ -20,7 +20,7 @@ class ImageGenerationService:
         if not grilling:
             return OptimizedPrompt(
                 prompt=rough_prompt,
-                summary="Se ha usado el prompt original sin pasar por el grilling.",
+                summary="The original prompt was used without the grilling step.",
             )
         return self._bedrock.optimize_prompt(rough_prompt, answers, aspect_ratio)
 

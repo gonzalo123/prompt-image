@@ -3,6 +3,7 @@ from importlib.metadata import PackageNotFoundError, version
 import click
 
 from src.commands.generate import generate_command
+from src.commands.project_to_image import project_to_image_command
 
 try:
     _VERSION = version("prompt-image")
@@ -17,6 +18,7 @@ def cli() -> None:
 
 
 cli.add_command(generate_command)
+cli.add_command(project_to_image_command)
 
 
 if __name__ == "__main__":
